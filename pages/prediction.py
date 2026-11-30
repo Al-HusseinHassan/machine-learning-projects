@@ -5,25 +5,18 @@ from core.model_features_loader import get_ready_asset
 st.title("Prediction")
 
 
-best_model = get_ready_asset("best_model.joblib", "Preparing best model download...")
+best_model = st.session_state.best_model
+features_types = st.session_state.features_types
 
 if best_model is None:
     st.write("No Model Detected For This Dataset")
-    st.stop()
+    st.stop()    
 
-if st.session_state.get('current_dataset') != st.session_state.dataset_path:
+if features_types is None:
+    st.write("No Features Detected For This Dataset")
+    st.stop() 
 
-    st.session_state.current_dataset = st.session_state.dataset_path
-
-    st.session_state.features_name = get_ready_asset("features_types.joblib", "Preparing features types download...")
-    if st.session_state.features_name is None:
-        st.write("No Features Detected For This Dataset")
-        st.stop()        
-
-    st.session_state.features_input = {}
-
-
-for feature, itstype in st.session_state.features_name.items():
+for feature, itstype in features_types.items():
     if itstype == 'int64':
         st.session_state.features_input[feature] = st.number_input(feature, step = 1)
     elif itstype == 'float64':

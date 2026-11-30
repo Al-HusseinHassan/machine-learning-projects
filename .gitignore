@@ -2,6 +2,7 @@
 *.csv
 *.data
 *.test
+projects/**/data/
 
 # Trained models
 *.joblib
