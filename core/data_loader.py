@@ -13,11 +13,17 @@ def get_datasets_path():
         repo_type="dataset",
         token=st.secrets["HF_TOKEN"])
     for project_name in projects_names:
-        hf_project_path = f"machine-learning-projects-assets/{project_name}/"
+        project_prefix = f"machine-learning-projects-assets/{project_name}/"
         for hf_project_file in hf_files_paths:
-            if hf_project_file.startswith(hf_project_path) and hf_project_file.endswith(".csv"):
-                hf_dataset_path = hf_project_file
-                datasets_path[project_name] = hf_dataset_path
+            if not hf_project_file.startswith(project_prefix):
+                continue
+            if not hf_project_file.endswith(".csv"):
+                continue
+
+            # Keep only files directly in the project folder, not subfolders
+            relative_path = hf_project_file[len(project_prefix):]
+            if "/" not in relative_path:
+                datasets_path[project_name] = hf_project_file
                 break
     return datasets_path
 

@@ -45,22 +45,9 @@ The dataset contains 49 flow-level features describing network activity, includi
 
 ### Target
 
-- `label` — Binary classification: 0 (Normal) / 1 (Attack).
-- `attack_group` — Multi-class classification by six attack families:
-    - `DoS_family` — Analysis, Backdoor, DoS, Exploits.
-    - `Fuzzers`
-    - `Generic`
-    - `Reconnaissance`
-    - `Shellcode`
-    - `Worms`
-- `attack_cat` — Fine-grained classification into the original attack categories, used by the dedicated DoS-family sub-model to distinguish Analysis, Backdoor, DoS, and Exploits.
+The target variable represents whether network traffic is benign or an attack. It is label-encoded as follows:
 
-### Model Performance
-
-| Model                | Task                         | Accuracy |
-| -------------------- | ---------------------------- | -------: |
-| Detection            | Binary Detection             |   93.88% |
-| Classification       | Attack-Family Classification |   92.69% |
-| DoS-Family Sub-Model | Fine-Grained Classification  |   56.60% |
-
-**Note:** The detection and attack-family classification models achieve accuracy in the low-to-mid 90% range. However, distinguishing between Analysis, Backdoor, DoS, and Exploits is considerably more challenging, with the dedicated sub-model achieving 56.6% accuracy. Rare and overlapping attack categories have particularly low precision and recall, highlighting the difficulty of fine-grained attack classification in this dataset.
+| Encoded value | Traffic category |
+| ------------: | ---------------- |
+|             0 | Benign           |
+|             1 | Attack           |

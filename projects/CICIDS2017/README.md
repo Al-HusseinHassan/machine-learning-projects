@@ -47,18 +47,16 @@ Network flow features describing traffic characteristics, including:
 
 ### Target
 
-- `binary_cat` — Binary classification: 0 (Benign) / 1 (Attack).
-- `major_cat` — Multi-class classification by major category (Benign, DoS, DDoS, Brute Force, Web Attack, Port Scan, Bot, Infiltration, Heartbleed).
-- `sub_attack` — Multi-class classification by specific attack variant (e.g., Hulk, GoldenEye, XSS, SQL Injection).
+The target variable represents the traffic category. It is label-encoded as follows:
 
-### Model Performance
-
-| Model   | Task                           | Accuracy |
-| ------- | ------------------------------ | -------: |
-| Model 1 | Binary Detection               |   99.92% |
-| Model 2 | Attack Classification          |   99.98% |
-| Model 3 | Weighted Attack Classification |   99.98% |
-| Model 4 | Detection & Classification     |   99.89% |
-| Model 5 | Sub-Attack Classification      |   99.77% |
-
-**Note:** Although the models achieve high accuracy, performance can vary across individual classes, particularly rare attacks such as Heartbleed and Infiltration. Therefore, precision, recall, and F1-score should also be considered when evaluating the models.
+| Encoded value | Traffic category |
+| ------------: | ---------------- |
+|             0 | benign           |
+|             1 | bot              |
+|             2 | brute-force      |
+|             3 | ddos             |
+|             4 | dos              |
+|             5 | heartbleed       |
+|             6 | infiltration     |
+|             7 | port-scan        |
+|             8 | web-attack       |

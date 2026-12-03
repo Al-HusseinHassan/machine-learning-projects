@@ -43,4 +43,11 @@ The dataset contains 41 connection-level features describing network activity, i
 
 ### Target
 
-- `label`
+The target variable represents the attack category. It is label-encoded as follows:
+
+| Encoded value | Attack category |
+| ------------: | --------------- |
+|             0 | DoS             |
+|             1 | Probe           |
+|             2 | R2L             |
+|             3 | U2R             |
