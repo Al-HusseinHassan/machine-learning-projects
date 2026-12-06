@@ -22,3 +22,4 @@ venv/
 
 # Huggingface
 .streamlit/secrets.toml
+catboost_info/
