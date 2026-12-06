@@ -1,4 +1,5 @@
 import streamlit as st
+import numpy as np
 import pandas as pd
 from core.model_features_loader import get_ready_asset
 
@@ -30,5 +31,6 @@ for feature, itstype in features_types.items():
 if st.button("Predict"):
     with st.spinner("Predicting ..."):
         features = pd.DataFrame([st.session_state.features_input])
-        prediction = best_model.predict(features)
-        st.write("Prediction: ", prediction[0])
+        raw = best_model.predict(features)
+        prediction = np.asarray(raw).ravel()[0]
+        st.write("Prediction:", str(prediction))
